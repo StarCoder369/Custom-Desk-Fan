@@ -6,7 +6,8 @@
 
 **A custom-built desk fan.**
 
-An IR Remote containing 7 buttons, with a custom PCB.
+This is a desk fan, containing a custom PCB. Has a rotary encoder used to control speed and switch the motor on/off. 
+There is also a Custom IR Remote that can be built to control the remote from afar.
 
 ---
 
@@ -62,34 +63,31 @@ This is an overview of the whole project.
 
 ### Description
 
-This is an IR remote designed specifically for a custom desk fan(currently in making).
+This is a custom desk fan. Speed can be controlled, and it also has an ir receiver to allow an ir remote to control it.
 
-The CAD files can be found here: [Onshape Link](https://cad.onshape.com/documents/b58003edcc261ab7ae8f67d9/w/804b285eff3510f2b31cd16c/e/22d5694021ff0b2514c67bd8?renderMode=0&uiState=6b076ec4ece0ab9f6f34b7ba)
+The CAD files can be found here: [Onshape Link]()
 
-### How it will work
- - The power button will be used to make the fan start or stop spinning.
- - The speed up/down buttons will be used to increase/decrease the speed of the fan.
- - The presets will be used to easily set the fan speed to a certain value. Ex: 25%, 50%, 75%, 100%
- - The power button does **not** completely power off the fan. It only stops the spinning. There will be a switch on the fan itself to completely switch of everything.
- - The IR remote has a switch at the top which can be used to switch it off.
- - Powered by 2 AAA batteries, which should last a very long time.
+### How it works
+ - The rotary encoder can be clicked to switch the motor on and off.
+ - The rotary encoder can be turned to control the speed of the fan
+ - Powered by a Lipo battery, can be recharged via usb cable.
+ - Can run while plugged in too.
+ - Has an ir receiver to allow the [Custom IR Remote](https://github.com/StarCoder369/Custom-IR-Remote) to control it.
+ - Two rows of LEDs show the fan speed and battery level
 
 ### Main Components
 
 <details open>
 <summary><strong>7 Buttons</strong></summary>
 
-| Button | Purpose |
+| Component | Purpose |
 |:---|:---|
-| **🔘 Power Button 🔘** | Used to power the fan on and off |
-| **▲ Speed Up Button ▲** | Used to speed up the fan |
-| **▼ Speed Down button ▼** | Used to lower the speed of the fan |
-| **1️⃣ Preset 1 1️⃣** | The first fan speed preset |
-| **2️⃣ Preset 2 2️⃣** | The second fan speed preset |
-| **3️⃣ Preset 3 3️⃣** | The third fan speed preset |
-| **4️⃣ Preset 4 4️⃣** | The fourth fan speed preset |
+| **Rotary Encoder** | Can switch the motor on/off and control the speed |
+| **IR Receiver** | Allows it to be controlled through a remote |
+| **Battery** | Powers the fan, can be recharged |
+| **LEDs** | Show the fan speed and battery level |
 
-All buttons connect to the PCB using soldered wires.
+Most components are either soldered onto the PCB or connected through wires.
 
 </details>
 
