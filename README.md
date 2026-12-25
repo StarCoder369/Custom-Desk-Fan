@@ -1,5 +1,7 @@
 <div align="center">
 
+# README IN PROGRESS. MOST OF THE INFO IS INCORRECT
+
 # Custom Desk Fan
 
 **A custom-built desk fan.**
