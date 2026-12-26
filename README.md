@@ -101,17 +101,9 @@ Most components are either soldered onto the PCB or connected through wires.
 </details>
 
 <details open>
-<summary><strong>Battery Holder</strong></summary>
+<summary><strong>IR Receiver</strong></summary>
 
-- Holds the two AAA batteries
-- Connects to the PCB using two wires connected to a 01x02 connector.
-
-</details>
-
-<details open>
-<summary><strong>IR LED</strong></summary>
-
-- Emits light in the IR spectrum that the IR Receiver on the fan can detect.
+- To receive commands from the IR remote
 - Connects to the PCB using two wires connected to a 01x02 connector.
 
 </details>
@@ -119,7 +111,7 @@ Most components are either soldered onto the PCB or connected through wires.
 <details open>
 <summary><strong>Microcontroller</strong></summary>
 
-- The main brains of the remote
+- The main brain of the fan
 - Soldered onto the PCB
 
 </details>
