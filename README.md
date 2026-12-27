@@ -181,42 +181,20 @@ This is where I'm going to be adding all the images and screenshots.
 
 #### Microcontroller Portion
 
-![Microcontroller Portion](https://github.com/user-attachments/assets/83b8b4a8-8f16-4974-ac36-db7c4563ab2c)
+![Microcontroller Portion](https://github.com/user-attachments/assets/0655377b-becc-442a-81d4-b5f0bcd86d4f)
 
 ---
 
-#### Main LED Portion
-![IR LED Portion](https://github.com/user-attachments/assets/e9089d64-6ebe-4e98-b873-b8c661b8aef6)
+#### Charger Portion
+
+![Charger Portion](https://github.com/user-attachments/assets/7c8dba07-04a2-4542-a9df-6dbbba144909)
 
 ---
 
-#### Power Switch Portion
+#### USB-C Input Portion
 
-![Power Switch Portion](https://github.com/user-attachments/assets/a9683ecd-7099-482b-ae4b-087781415219)
+![USB-C Input Portion](https://github.com/user-attachments/assets/1f02eca1-1eef-411a-9dee-0079412b9de4)
 
----
-
-#### Buttons Portion
-
-![Buttons Portion](https://github.com/user-attachments/assets/91e2e072-a190-40a5-8990-25fbfa01a6da)
-
----
-
-#### Battery Connector Portion
-
-![Battery Connector Portion](https://github.com/user-attachments/assets/40ec2d44-01db-4ba4-ab01-8d3e2de6c082)
-
----
-
-#### Programming Connector Portion
-
-![Programming Connector Portion](https://github.com/user-attachments/assets/e92d2575-e264-4748-9eb5-a200af25f2b1)
-
----
-
-#### Complete Schematic
-
-![Complete Schematic Screenshot](https://github.com/user-attachments/assets/b093bac4-4b5d-41d1-b8a2-2d518f6f8c62)
 
 ---
 
