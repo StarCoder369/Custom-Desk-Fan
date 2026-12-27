@@ -7,7 +7,7 @@
 **A custom-built desk fan.**
 
 This is a desk fan, containing a custom PCB. Has a rotary encoder used to control speed and switch the motor on/off. 
-There is also a Custom IR Remote that can be built to control the remote from afar.
+There is also a Custom IR Remote that can be built to control the remote from afar. You can find the github repo of the Custom IR Remote here: [Link to repo](https://github.com/StarCoder369/Custom-IR-Remote)
 
 ---
 
@@ -159,11 +159,11 @@ Most components are either soldered onto the PCB or connected through wires.
 
 ### Why I'm Making This
 
-I'm making this IR Remote because I wanted a way to wirelessly control my custom desk fan(which is still in the designing phase).
+I'm making this desk fan because I want to better my skills in hardware and electronics. I'm still a beginner as of making this project, so I wanted to create something that's going to help me learn, and also going to be of use. 
 
-Instead of just using an app, I wanted to make my own way to control it. I wanted to make something that could work on it's own, not needing a phone or another device.
+I decided on a fan since the main parts are simple enough, but there are a lot of parts from where I can learn, and get more experience.
 
-Even though I could just use a generic IR Remote that I can buy online, this project was also a learning challenge for me, and I personally think it's much better and more fun to make my own.
+For the fan, I also decided to make an IR remote instead of buying one. Even though mine isn't as compact, and doesn't have as many buttons as the generic ir remotes you can buy online, it's something I made, and I think that's just much better and more fun for me too.
 
 </details>
 
