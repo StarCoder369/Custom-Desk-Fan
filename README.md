@@ -1,25 +1,25 @@
 <div align="center">
-
-# README IN PROGRESS. MOST OF THE INFO IS INCORRECT
-
+ 
+# README IN PROGRESS
+ 
 # Custom Desk Fan
-
-**A custom-built desk fan.**
-
-This is a desk fan, containing a custom PCB. Has a rotary encoder used to control speed and switch the motor on/off. 
-There is also a Custom IR Remote that can be built to control the remote from afar. You can find the github repo of the Custom IR Remote here: [Link to repo](https://github.com/StarCoder369/Custom-IR-Remote)
-
+ 
+**A rechargeable desk fan built from scratch.**
+ 
+This is a desk fan with a custom PCB, 3D printed blades and a custom case. A rotary encoder controls the speed and switches the motor on and off.
+There is also a custom IR remote you can build to control the fan from across the room. You can find its GitHub repo here: [Custom IR Remote](https://github.com/StarCoder369/Custom-IR-Remote)
+ 
 ---
-
+ 
 </div>
-
+ 
 ---
-
+ 
 <details open>
 <summary><h2>Table of Contents</h2></summary>
-
+ 
 > The links below will not work unless that dropdown has been opened
-
+ 
 - [Overview](#overview)
   - [Description](#description)
   - [Why I'm Making This](#why-im-making-this)
@@ -29,7 +29,7 @@ There is also a Custom IR Remote that can be built to control the remote from af
   - [CAD](#cad-case)
 - [BOM (Bill of Materials)](#bom)
   - [Main PCB Components](#main-pcb-components)
-  - [Remote Components Cost](#estimated-remote-components-cost)
+  - [Fan Cost](#estimated-fan-cost)
   - [Other tools/parts](#other-toolsparts)
 - [About the Parts Selected](#about-parts-selected)
 - [Schematic Details](#schematic-details)
@@ -39,698 +39,678 @@ There is also a Custom IR Remote that can be built to control the remote from af
 - [Assembly](#assembly)
   - [Prepare the PCB](#1-prepare-the-pcb)
   - [Install the PCB](#2-install-the-pcb)
-  - [Install the Battery Compartment](#3-install-the-battery-compartment)
+  - [Install the Motor, Blades and Battery](#3-install-the-motor-blades-and-battery)
   - [Install the Heat-Set Inserts](#4-install-the-heat-set-inserts)
   - [Close the Case](#5-close-the-case)
 - [Flashing the Firmware](#flashing-the-firmware)
   - [Required Tools](#required-tools)
   - [Install the Arduino IDE](#1-install-the-arduino-ide)
-  - [Install megaTinyCore](#2-install-megatinycore)
-  - [Connect the UPDI Programmer](#3-connect-the-updi-programmer)
+  - [Install ESP32 Board Support](#2-install-esp32-board-support)
+  - [Connect the Fan over USB](#3-connect-the-fan-over-usb)
   - [Configure the Arduino IDE](#4-configure-the-arduino-ide)
   - [Upload the Firmware](#5-upload-the-firmware)
-  - [Test the Remote](#6-test-the-remote)
+  - [Test the Fan](#6-test-the-fan)
 - [Credits](#credits)
-
+ 
 </details>
-
+ 
 ---
-
+ 
 <details open>
 <summary><h2>Overview</h2></summary>
-
+ 
 This is an overview of the whole project.
-
+ 
 ### Description
-
-This is a custom desk fan. Speed can be controlled, and it also has an ir receiver to allow an ir remote to control it.
-
+ 
+This is a custom desk fan that runs on a rechargeable battery. You can change the speed with a knob on the fan itself, or with an IR remote. It charges over USB-C and can keep running while it's plugged in.
+ 
 The CAD files can be found here: [Onshape Link]()
-
+ 
 ### How it works
- - The rotary encoder can be clicked to switch the motor on and off.
- - The rotary encoder can be turned to control the speed of the fan
- - Powered by a Lipo battery, can be recharged via usb cable.
- - Can run while plugged in too.
- - Has an ir receiver to allow the [Custom IR Remote](https://github.com/StarCoder369/Custom-IR-Remote) to control it.
- - Two rows of LEDs show the fan speed and battery level
-
+ - Press the rotary encoder to switch the motor on and off.
+ - Turn the rotary encoder to change the fan speed.
+ - Powered by a LiPo battery that recharges over a USB-C cable.
+ - Can run while plugged in.
+ - Has an IR receiver so the [Custom IR Remote](https://github.com/StarCoder369/Custom-IR-Remote) can control it.
+ - Two rows of 8 LEDs show the battery level and the fan speed.
+ 
 ### Main Components
-
+ 
 <details open>
-<summary><strong>7 Buttons</strong></summary>
-
+<summary><strong>Main Parts</strong></summary>
+ 
 | Component | Purpose |
 |:---|:---|
-| **Rotary Encoder** | Can switch the motor on/off and control the speed |
-| **IR Receiver** | Allows it to be controlled through a remote |
-| **Battery** | Powers the fan, can be recharged |
-| **LEDs** | Show the fan speed and battery level |
-
-Most components are either soldered onto the PCB or connected through wires.
-
+| **Rotary Encoder** | Switches the motor on/off and controls the speed |
+| **IR Receiver** | Lets the fan be controlled with a remote |
+| **Battery** | Powers the fan and can be recharged |
+| **LEDs** | Show the battery level and fan speed |
+| **DC Motor** | Spins the 3D printed blades |
+ 
+Most parts are either soldered onto the PCB or connected to it with wires.
+ 
 </details>
-
+ 
 <details open>
 <summary><strong>Custom PCB</strong></summary>
-
-- To make the remote more compact
-- To make everything much neater, and lessen the need for physical wires.
-- This is what all the components connect to.
-
+ 
+- Handles charging, power, the motor signal, the LEDs and the inputs
+- Keeps everything neat, with a lot less loose wiring
+- This is what all the other parts connect to
+ 
 </details>
-
+ 
 <details open>
 <summary><strong>IR Receiver</strong></summary>
-
-- To receive commands from the IR remote
-- Connects to the PCB using two wires connected to a 01x02 connector.
-
+ 
+- Receives commands from the IR remote
+- Connects to the 3-pin J2 header with three wires
+ 
 </details>
-
+ 
 <details open>
 <summary><strong>Microcontroller</strong></summary>
-
-- The main brain of the fan
+ 
+- An ESP32-C3 module, the brain of the fan
 - Soldered onto the PCB
-
+- Has Wi-Fi and Bluetooth, in case I want to make an app later
+ 
 </details>
-
+ 
+<details open>
+<summary><strong>Motor and Driver</strong></summary>
+ 
+- A small DC motor spins the blades
+- A MOSFET driver board powers the motor, using the control signal from the PCB
+ 
+</details>
+ 
 <details open>
 <summary><strong>Power Switch</strong></summary>
-
-- Used to switch the IR Remote on/off.
-- Connected to the PCB using two wires.
-
+ 
+- Turns the whole fan on and off
+- The battery can still charge while it's off
+- Connected to the PCB with three wires
+ 
 </details>
-
+ 
 <details open>
-<summary><strong>USB-to-UPDI programmer</strong></summary>
-
-- 'Talks' to the microcontroller
-- Connected to the 01x03 connector on the PCB
-
+<summary><strong>USB-C Port</strong></summary>
+ 
+- Charges the battery
+- Also used to upload the firmware, so no separate programmer is needed
+ 
 </details>
-
-<details open>
-<summary><strong>N52 Magnets</strong></summary>
-
-- Four on each corner of the back of the remote
-- Used to magnetically attach the remote to the desk fan
-
-</details>
-
+ 
 <details open>
 <summary><strong>Heat-Set Inserts</strong></summary>
-
-- Will be melted into the top corners of the case
-- Allows screws to be used to hold the lid down
-
+ 
+- The case design isn't finalized yet
+ 
 </details>
-
+ 
 <details open>
-<summary><strong>Buttons</strong></summary>
-
-- 7 buttons
-- Each has a different function
-- All of them will be connected to the PCB
-
+<summary><strong>BOOT Button</strong></summary>
+ 
+- A backup for uploading firmware if the computer can't do it on its own
+- Not needed during normal use
+ 
 </details>
-
+ 
 ### Why I'm Making This
-
-I'm making this desk fan because I want to better my skills in hardware and electronics. I'm still a beginner as of making this project, so I wanted to create something that's going to help me learn, and also going to be of use. 
-
-I decided on a fan since the main parts are simple enough, but there are a lot of parts from where I can learn, and get more experience.
-
-For the fan, I also decided to make an IR remote instead of buying one. Even though mine isn't as compact, and doesn't have as many buttons as the generic ir remotes you can buy online, it's something I made, and I think that's just much better and more fun for me too.
-
+ 
+I'm making this desk fan because I want to get better at hardware and electronics. I'm still a beginner as of making this project, so I wanted to build something that would help me learn and also be useful.
+ 
+I picked a fan since the basic idea is simple, but there are a lot of parts to learn from: battery charging, power converters, LEDs, a motor, wireless and case design.
+ 
+I also decided to make my own IR remote instead of buying one. Mine isn't as compact and doesn't have as many buttons as the generic remotes you can find online, but it's something I made, and that makes it better and more fun for me.
+ 
 </details>
-
+ 
 ---
-
+ 
 <details open>
 <summary><h2>Images/Screenshots</h2></summary>
-
-This is where I'm going to be adding all the images and screenshots.
-
+ 
+This is where I'm going to add all the images and screenshots.
+ 
 ### Schematic
-
+ 
 <details>
 <summary><strong>Click here to hide/show all schematic images</strong></summary>
-
+ 
 #### Microcontroller Portion
-
-![Microcontroller Portion](https://github.com/user-attachments/assets/0655377b-becc-442a-81d4-b5f0bcd86d4f)
-
+ 
+[Microcontroller screenshot will go here later]
+ 
 ---
-
+ 
 #### Charger Portion
-
-![Charger Portion](https://github.com/user-attachments/assets/7c8dba07-04a2-4542-a9df-6dbbba144909)
-
+ 
+[Charger screenshot will go here later]
+ 
 ---
-
+ 
 #### USB-C Input Portion
-
-![USB-C Input Portion](https://github.com/user-attachments/assets/1f02eca1-1eef-411a-9dee-0079412b9de4)
-
-
+ 
+[USB-C input screenshot will go here later]
+ 
 ---
-
+ 
+#### Power Portion (3.3V and 5V)
+ 
+[Power screenshot will go here later]
+ 
+---
+ 
+#### LED Portion
+ 
+[LED screenshot will go here later]
+ 
+---
+ 
 </details>
-
+ 
 ### PCB
-
+ 
 <details>
 <summary><strong>Click here to hide/show all PCB images</strong></summary>
-
+ 
 #### PCB (Showing Filled Zones)
-<img width="914" height="640" alt="Screenshot 2026-11-10 at 9 33 42 PM" src="https://github.com/user-attachments/assets/37df905b-5dd9-4ed2-842f-b31577b8bbd8" />
-
+ 
+[PCB with filled zones screenshot will go here later]
+ 
 ---
-
+ 
 #### PCB (Not Showing Filled Zones)
-<img width="914" height="640" alt="Screenshot 2026-11-10 at 9 34 16 PM" src="https://github.com/user-attachments/assets/fca2ff1c-7865-4406-9393-fd768775e069" />
-
+ 
+[PCB without filled zones screenshot will go here later]
+ 
 ---
-
+ 
 #### PCB with 3D Models
-<img width="648" height="466" alt="Screenshot 2026-11-25 at 3 20 11 PM" src="https://github.com/user-attachments/assets/5a480461-48b7-4661-b413-248c3c09e870" />
-<img width="826" height="466" alt="Screenshot 2026-11-25 at 3 20 39 PM" src="https://github.com/user-attachments/assets/154ca3fb-3034-4a7f-a96b-4b183be15b88" />
-<img width="826" height="466" alt="Screenshot 2026-11-25 at 3 20 57 PM" src="https://github.com/user-attachments/assets/bd4cee41-80ee-45fc-a9a9-79b7fcd34038" />
-
-
+ 
+[PCB 3D view screenshots will go here later]
+ 
 </details>
-
+ 
 ### CAD (Case)
-
+ 
 <details>
 <summary><strong>Click here to hide/show all CAD images</strong></summary>
-
-#### PCB Holder Portion
-<img width="841" height="600" alt="Screenshot 2026-11-14 at 9 02 55 PM" src="https://github.com/user-attachments/assets/fbde84e7-5a7f-4a89-afde-d9c641a2498b" />
-
+ 
+#### Base
+ 
+[Base CAD screenshot will go here later]
+ 
 ---
-
-#### Battery Case Bottom Portion (Without Battery Holder Component)
-<img width="663" height="512" alt="Screenshot 2026-11-14 at 9 03 45 PM" src="https://github.com/user-attachments/assets/5f71ab6a-5b3c-478e-a024-b4da512777cf" />
-
+ 
+#### Base Lid
+ 
+[Base lid CAD screenshot will go here later]
+ 
 ---
-
-#### Battery Case Bottom Portion (With Battery Holder Component)
-<img width="630" height="558" alt="Screenshot 2026-11-14 at 9 04 41 PM" src="https://github.com/user-attachments/assets/90529d5c-0690-4505-8f51-d96701425a17" />
-
+ 
+#### Stem and Motor Mount
+ 
+[Stem and motor mount CAD screenshot will go here later]
+ 
 ---
-
-#### Battery Case Top-1
-<img width="618" height="474" alt="Screenshot 2026-11-14 at 9 05 22 PM" src="https://github.com/user-attachments/assets/473c8dda-fcd4-4a32-aeb8-586fb7dfa291" />
-
+ 
+#### Fan Blades
+ 
+[Fan blade CAD screenshot will go here later]
+ 
 ---
-
-#### Battery Case Top-2
-<img width="618" height="474" alt="Screenshot 2026-11-14 at 9 05 52 PM" src="https://github.com/user-attachments/assets/eaf77669-8681-4177-9414-f89d5923abd6" />
-
+ 
+#### Fan Guard
+ 
+[Fan guard CAD screenshot will go here later]
+ 
 ---
-
-#### Battery Case Top-Both
-<img width="618" height="474" alt="Screenshot 2026-11-14 at 9 06 26 PM" src="https://github.com/user-attachments/assets/453a0e1f-68f6-4eed-8798-31a5605d522e" />
-
----
-
-#### Complete Battery Case
-<img width="618" height="474" alt="Screenshot 2026-11-14 at 9 06 58 PM" src="https://github.com/user-attachments/assets/4f9d2021-e205-40be-a7bd-6a1e72935008" />
-
----
-
-#### Main Case Bottom (Without Other Parts)
-<img width="563" height="594" alt="Screenshot 2026-11-24 at 4 50 47 PM" src="https://github.com/user-attachments/assets/df53439f-a90a-450d-9c6a-a02828e81896" />
-<img width="563" height="594" alt="Screenshot 2026-11-24 at 4 53 36 PM" src="https://github.com/user-attachments/assets/e891c3d1-7985-4b91-93a2-63668d94f0db" />
-
----
-
-#### Main Case Bottom (With Other Parts)
-<img width="563" height="594" alt="Screenshot 2026-11-24 at 4 53 19 PM" src="https://github.com/user-attachments/assets/28d987f2-c6af-4669-a631-4e8e81db6b80" />
-
----
-
-#### Main Case Top
-<img width="563" height="594" alt="Screenshot 2026-11-24 at 4 52 00 PM" src="https://github.com/user-attachments/assets/e3da4903-6c68-492a-992f-3106bca72b2e" />
-
----
-
-#### Main Case Both
-<img width="563" height="594" alt="Screenshot 2026-11-24 at 4 52 07 PM" src="https://github.com/user-attachments/assets/c7c3893d-bb5e-45d0-a0e0-d5e46aaa894c" />
-
----
-
+ 
 #### Everything Together
-<img width="563" height="594" alt="Screenshot 2026-11-24 at 4 51 01 PM" src="https://github.com/user-attachments/assets/f48fddd9-f677-4498-bfa8-47f7e9be104b" />
-
+ 
+[Full assembly CAD screenshot will go here later]
+ 
 ---
-
+ 
 #### Exploded View
-<img width="646" height="627" alt="Screenshot 2026-11-23 at 8 34 45 PM" src="https://github.com/user-attachments/assets/62373e19-20d7-4239-a323-b7422dc17aa3" />
-
+ 
+[Exploded view screenshot will go here later]
+ 
 ---
-
+ 
 </details>
-
+ 
 </details>
-
+ 
 ---
-
+ 
 <details open>
 <summary><h2 id="bom">BOM</h2></summary>
-
+ 
 ### Main PCB Components
-
+ 
+#### Assembled by JLCPCB
+ 
+| **Ref.** | **Component** | **Exact Part** | **Qty** | **Type** | **Est. Cost (each)** | **KiCad Footprint** | **Supplier/Purchase Link** | **Purpose/Notes** |
+|:--------:|---------------|----------------|:-------:|:--------:|---------------:|---------------------|----------------------------|-------------------|
+| U1 | Microcontroller | ESP32-C3-WROOM-02-N4 | 1 | SMD | $3.07 | `RF_Module:ESP32-C3-WROOM-02` | [C2934560](https://jlcpcb.com/partdetail/C2934560) | Runs the fan and has Wi-Fi and Bluetooth. |
+| U2 | Battery Charger | TI BQ24074RGTR | 1 | SMD | $2.50 | `Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm` | [C54313](https://jlcpcb.com/partdetail/TexasInstruments-BQ24074RGTR/C54313) | Charges the battery and powers the fan from USB. |
+| U7 | USB ESD Protection | USBLC6-2SC6 | 1 | SMD | In assembly quote | `Package_TO_SOT_SMD:SOT-23-6` | [C7519](https://lcsc.com/product-detail/C7519.html) | Protects the USB data lines from static. |
+| U8 | 3.3V Regulator | TI TPS63031DSKR | 1 | SMD | $1.04 | `Package_SON:WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm` | [C15516](https://jlcpcb.com/partdetail/TexasInstruments-TPS63031DSKR/C15516) | Makes 3.3V for the microcontroller. |
+| U9 | 5V Boost Converter | TI TPS61023DRLR | 1 | SMD | In assembly quote | `footprints:DRL0006A` | [C919459](https://jlcpcb.com/partdetail/TexasInstruments-TPS61023DRLR/C919459) | Makes 5V for the motor and LEDs. |
+| U10 | Level Shifter | SN74AHCT1G125DCKR | 1 | SMD | In assembly quote | `Package_TO_SOT_SMD:SOT-353_SC-70-5` | [C350557](https://www.lcsc.com/product-detail/C350557.html) | Boosts the LED data signal to 5V. |
+| Q1 | MOSFET | 2N7002 | 1 | SMD | In assembly quote | `Package_TO_SOT_SMD:SOT-23` | [C8545](https://jlcpcb.com/partdetail/9040-2N7002/C8545) | Sends the PWM signal to the motor driver. |
+| J1 | USB-C Port | HRO TYPE-C-31-M-12 | 1 | SMD | In assembly quote | `Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12` | [C165948](https://jlcpcb.com/partdetail/C165948) | Charging and firmware uploads. |
+| L1 | Inductor 1.5uH | Sunlord SWPA4030S1R5NT | 1 | SMD | In assembly quote | `Inductor_SMD:L_Sunlord_SWPA4030S` | [C42100](https://jlcpcb.com/partdetail/Sunlord-SWPA4030S1R5NT/C42100) | Used by the 3.3V regulator. |
+| L5 | Inductor 1uH | Sunlord SWPA4030S1R0NT | 1 | SMD | In assembly quote | `Inductor_SMD:L_Sunlord_SWPA4030S` | [C42193](https://lcsc.com/product-detail/Power-Inductors_Sunlord-SWPA4030S1R0NT_C42193.html) | Used by the 5V converter. |
+ 
+<details>
+<summary><strong>Click here to hide/show capacitors and resistors</strong></summary>
+ 
+All of these are 0805 SMD parts, and their cost is included in the assembly quote.
+ 
+| **Ref.** | **Value** | **Qty** | **KiCad Footprint** | **Supplier/Purchase Link** |
+|---|---|:---:|---|---|
+| C4, C6, C14, C21 to C37 | 100nF | 20 | `Capacitor_SMD:C_0805_2012Metric` | [C49678](https://jlcpcb.com/partdetail/YAGEO-CC0805KRX7R9BB104/C49678) |
+| C16, C17, C18 | 10nF | 3 | `Capacitor_SMD:C_0805_2012Metric` | [C1710](https://www.lcsc.com/product-detail/C1710.html) |
+| C1, C15 | 1uF | 2 | `Capacitor_SMD:C_0805_2012Metric` | [C28323](https://jlcpcb.com/partdetail/29074-CL21B105KBFNNNE/C28323) |
+| C19 | 4.7uF | 1 | `Capacitor_SMD:C_0805_2012Metric` | [C1779](https://www.lcsc.com/product-detail/C1779.html) |
+| C2, C3, C5, C7, C8, C9, C10, C13, C20 | 10uF | 9 | `Capacitor_SMD:C_0805_2012Metric` | [C15850](https://jlcpcb.com/partdetail/16532-CL21A106KAYNNNE/C15850) |
+| C11, C12 | 22uF | 2 | `Capacitor_SMD:C_0805_2012Metric` | [C45783](https://www.lcsc.com/product-detail/C45783.html) |
+| R18 | 100 ohm | 1 | `Resistor_SMD:R_0805_2012Metric` | [C17408](https://www.lcsc.com/product-detail/C17408.html) |
+| R23 | 330 ohm | 1 | `Resistor_SMD:R_0805_2012Metric` | [C17630](https://www.lcsc.com/product-detail/C17630.html) |
+| R3, R4 | 1.8k | 2 | `Resistor_SMD:R_0805_2012Metric` | [C17398](https://www.lcsc.com/product-detail/C17398.html) |
+| R1, R2 | 5.1k | 2 | `Resistor_SMD:R_0805_2012Metric` | [C27834](https://www.lcsc.com/product-detail/C27834.html) |
+| R5, R11 to R17, R20, R21 | 10k | 10 | `Resistor_SMD:R_0805_2012Metric` | [C17414](https://www.lcsc.com/product-detail/C17414.html) |
+| R6 | 62k | 1 | `Resistor_SMD:R_0805_2012Metric` | [C17783](https://www.lcsc.com/product-detail/C17783.html) |
+| R10 | 75k | 1 | `Resistor_SMD:R_0805_2012Metric` | [C17819](https://www.lcsc.com/product-detail/C17819.html) |
+| R19, R22, R24 | 100k | 3 | `Resistor_SMD:R_0805_2012Metric` | [C149504](https://www.lcsc.com/product-detail/C149504.html) |
+| R7, R8 | 470k | 2 | `Resistor_SMD:R_0805_2012Metric` | [C17709](https://www.lcsc.com/product-detail/C17709.html) |
+| R9 | 1M | 1 | `Resistor_SMD:R_0805_2012Metric` | [C17514](https://www.lcsc.com/product-detail/C17514.html) |
+ 
+</details>
+ 
+#### Soldered by Hand
+ 
 | **Ref.** | **Component** | **Exact Part** | **Qty** | **Type** | **Est. Cost** | **KiCad Footprint** | **Supplier/Purchase Link** | **Purpose/Notes** |
 |:--------:|---------------|----------------|:-------:|:--------:|---------------:|---------------------|----------------------------|-------------------|
-| U1 | Microcontroller | Microchip ATtiny1616-SN | 1 | SMD | $1.16 | `Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm` | [DigiKey](https://www.digikey.com/en/products/detail/microchip-technology/ATTINY1616-SN/10231345) | Controls the remote and sends IR commands. |
-| D1 | IR LED | Vishay TSAL6200 | 1 | Through-Hole | $0.50 | `LED_THT:LED_D5.0mm` | [DigiKey](https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/TSAL6200/1681339) | Sends infrared signals to the fan. |
-| Q1 | IR LED driver transistor | onsemi BC547BTA | 1 | Through-Hole | $0.28 | `Package_TO_SOT_THT:TO-92_Inline` | [DigiKey](https://www.digikey.com/en/products/detail/onsemi/BC547BTA/965854) | Controls the IR LED when sending commands. |
-| SW1–SW7 | Tactile Buttons | Aratas B3F-1000 | 7 | Through-Hole | $2.45 ($0.35 × 7) | `Button_Switch_THT:SW_PUSH_6mm` | [DigiKey](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/B3F-1000/33150) | Used for power, speed control, and the four presets. |
-| SW8 | Power Switch | C&K OS102011MS2QS1 | 1 | Through-Hole | $0.85 | `Button_Switch_THT:SW_Slide_SPDT_Straight_CK_OS102011MS2Q` | [DigiKey](https://www.digikey.com/en/products/detail/c-k/OS102011MS2QS1/1981413) | Turns the remote on and off. |
-| C1 | Decoupling Capacitor | Vishay K104K15X7RF5TH5 | 1 | Through-Hole | $0.29 | `Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm` | [DigiKey](https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/K104K15X7RF5TH5/286723) | Helps keep the microcontroller's power supply stable. |
-| C2 | Power-Supply Capacitor | Panasonic EEA-GA1C100H | 1 | Through-Hole | $0.29 | `Capacitor_THT:CP_Radial_D4.0mm_P2.50mm` | [DigiKey](https://www.digikey.com/en/products/detail/panasonic-industry/EEA-GA1C100H/2513289) | Helps smooth out the power supply. |
-| R1 | IR LED current-limiting resistor | YAGEO CFR-25JB-52-47R | 1 | Through-Hole | $0.10 | `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal` | [DigiKey](https://www.digikey.com/en/products/detail/yageo/CFR-25JB-52-47R/2219) | Limits the current going to the IR LED. |
-| R2 | Transistor base resistor | YAGEO CFR-25JB-52-330R | 1 | Through-Hole | $0.11 | `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal` | [DigiKey](https://www.digikey.com/en/products/detail/yageo/CFR-25JB-52-330R/1636) | Helps control the transistor. |
-| R3 | UPDI series resistor | YAGEO CFR-25JB-52-1K | 1 | Through-Hole | $0.10 | `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal` | [DigiKey](https://www.digikey.com/en/products/detail/yageo/CFR-25JB-52-1K/96) | Used in the microcontroller programming connection. |
-| R4 | Transistor base pull-down resistor | YAGEO CFR-25JB-52-100K | 1 | Through-Hole | $0.11 | `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal` | [DigiKey](https://www.digikey.com/en/products/detail/yageo/CFR-25JB-52-100K/245) | Keeps the IR LED driver turned off when not in use. |
-| J1 | Battery Holder | Keystone Electronics 2469 | 1 | External / Wired | $1.40 | `Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm` | [DigiKey](https://www.digikey.com/en/products/detail/keystone-electronics/2469/303818) | Holds the two AAA batteries that power the remote. |
-| J2 | UPDI Programming Header | Samtec TSW-103-07-G-S | 1 | Through-Hole | $0.27 | `Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical` | [DigiKey](https://www.digikey.com/en/products/detail/samtec-inc/TSW-103-07-G-S/1101324) | Connects a programmer for uploading firmware. |
-| B1–B2 | AAA Batteries | Energizer Max Alkaline Batteries AAA 2 Each | 2 | External | $5.09 (2-pack) | N/A | [Amazon](https://www.amazon.com/Energizer-MAX-Alkaline-Batteries-Pack/dp/B00003IEM9) | Provides power to the remote. |
-
-> J1 is a connector, which the battery holder will connect to. There is no physical component, so the battery holder has been put in its place.
-
-### Estimated Remote Components Cost
-#### Does not include tools/additional parts like screws, magnets, etc.
-
-> The PCB does not need a stencil, since most of the components above are through-hole.
-
+| D1 to D16 | Addressable LEDs | SK6812MINI-E | 25 | SMD (reverse mount) | $2.00 ($0.08 x 25) | `LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount` | [LCSC](https://www.lcsc.com/product-detail/C5149201.html) | Show battery level and speed. Only 16 are needed, the rest are spares. |
+| SW1 | BOOT Button | 6mm tactile button (20 pack) | 1 | Through-Hole | $2.50 (pack) | `Button_Switch_THT:SW_PUSH_6mm` | [Adafruit](https://www.adafruit.com/product/367) | Backup for uploading firmware. |
+| J4 | Battery Connector | JST S2B-PH-K-S | 1 | Through-Hole | $0.10 | `Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal` | [LCSC](https://www.lcsc.com/product-detail/C173752.html) | Connects the battery. |
+| J2, J3, J5, J6, EncoderHeader1, MainSwitch1 | Pin Headers | 0.1" male header strips (10 pack) | 1 | Through-Hole | $4.95 (pack) | `Connector_PinHeader_2.54mm` (1x02, 1x03, 1x04) | [Adafruit](https://www.adafruit.com/product/392) | Connections for the wired parts. |
+ 
+#### Wired Parts
+ 
+| **Connects To** | **Component** | **Exact Part** | **Qty** | **Est. Cost** | **Supplier/Purchase Link** | **Purpose/Notes** |
+|:---:|---|---|:---:|---:|---|---|
+| J4 | Battery | Adafruit 2000mAh 3.7V LiPo | 1 | $12.50 | [Adafruit](https://www.adafruit.com/product/2011) | Powers the fan. |
+| J3 | Fan Motor | DC Toy / Hobby Motor, 130 Size | 1 | $1.95 | [Adafruit](https://www.adafruit.com/product/711) | Spins the blades. |
+| J3 | Motor Driver | Adafruit MOSFET Driver (5648) | 1 | $3.95 | [Adafruit](https://www.adafruit.com/product/5648) | Powers the motor from the PCB signal. |
+| J2 | IR Receiver | Vishay TSOP38238 | 1 | $0.80 | [LCSC](https://www.lcsc.com/product-detail/C141632.html) | Receives the remote signal. |
+| EncoderHeader1 | Rotary Encoder | Bourns PEC11R-4220F-S0024 | 1 | $1.58 | [LCSC](https://www.lcsc.com/product-detail/C143797.html) | Speed control and motor on/off. |
+| Encoder | Knob | 6mm set screw knob | 1 | | [Adafruit](https://adafruit.com/product/5527) | Goes on the encoder shaft. |
+| MainSwitch1 | Power Switch | SPDT slide switch | 1 | $0.95 | [Adafruit](https://www.adafruit.com/product/805) | Turns the fan on and off. |
+ 
+### Estimated Fan Cost
+#### Does not include tools/additional parts like screws, filament, etc.
+ 
+> The PCB components are assembled by JLCPCB, except for the LEDs and through-hole parts.
+ 
 | **Category** | **Estimated Cost** |
 |---|---:|
-| PCB components, battery holder, and batteries | $13 |
-| PCB | $7.80 |
-| **Main Remote Components Total** | **$20.80** |
-
+| PCB (5 boards) and assembly (2 boards) | $55 to $70 |
+| Hand soldered and wired parts, including battery | About $31 |
+| **Main Fan Components Total** | **About $86 to $101** |
+ 
+The IR remote is a separate project. Its main components cost about $20.80, and the full breakdown is in [its repo](https://github.com/StarCoder369/Custom-IR-Remote).
+ 
 ### Other Tools/Parts
-
+ 
 | **Component** | **Exact Part** | **Qty** | **Est. Cost** | **Purchase Link** | **Purpose/Notes** |
 |---|---|:---:|---:|---|---|
-| UPDI Programmer | Adafruit UPDI Friend (Product 5879) | 1 | $6.95 | [Adafruit](https://www.adafruit.com/product/5879) | External USB-C programmer for uploading firmware to the ATtiny1616. Reusable and not installed on the remote PCB. |
-| Soldering Iron | PINECIL - Smart Mini Portable Soldering Iron (Version 2) | 1 | $25.99 | [Pinecil Store](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) | Soldering iron to solder components onto the PCB |
-| Soldering Iron Tips | PINECIL Threaded Insert Tips Set and Adapter | 1 | $14.99 | [Pinecil Store](https://pine64.com/product/pinecil-threaded-insert-tips-set-and-adapter/) | Needed to install heat-set inserts into the case using the soldering iron |
-| Neodymium Magnets | N52 Neodymium Magnet Disc 10mm OD x 3mm H | 4 | $3.92 ($0.98 x 4) | [Supreme Magnets](https://suprememagnets.com/products/n52-neodymium-magnet-disc-10mm-od-x-3mm-h) | Needed to magnetically attach the remote onto the desk fan |
-| Glue | Loctite Super Glue Gel Control, Clear, 0.14 fl oz Bottle, 1 Pack - Superglue for Plastic, Wood, Metal, Crafts & Repair, Cyanoacrylate Adhesive Instant Glue, Quick Dry | 1 | $4.18 | [Amazon](https://www.amazon.com/dp/B0006HUJCQ) | Needed to glue magnets onto case |
-| Heat-Set Inserts | Heat Set Threaded Inserts (M3 x 5.7) | 4 | $2.00 ($0.50 x 4) | [Pev Dispensary](https://pevdispensary.com/products/heat-set-threaded-inserts) | Installed into the case using the soldering iron so screws can be used on the case |
-| Screws | M3.0 x 8mm Black Screws KM3X8 | 5 | $0.45 ($0.09 x 5) | [MODDIY](https://www.moddiy.com/products/1291/M3.0-x-8mm-Black-Screws-KM3X8.html) | Screwed into heat-set inserts to hold case lid down |
-
-**Other tools total: $58.48**
-
+| Soldering Iron | PINECIL - Smart Mini Portable Soldering Iron (Version 2) | 1 | $25.99 | [Pinecil Store](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) | Soldering the hand soldered parts |
+| Wire | 26 AWG silicone wire | | | [Adafruit](https://www.adafruit.com/product/1877) | Wiring the switch, encoder, IR receiver and motor |
+| Jumper Wires | Female to female jumper wires | 1 pack | | [Jameco](https://www.jameco.com/z/266-Adafruit-Industries-Premium-Female-Female-Jumper-Wires-40-X-6_2500735.html) | Plugging parts onto the headers |
+| Soldering Iron Tips | | | | | |
+| Glue | | | | | |
+| Heat-Set Inserts | | | | | |
+| Screws | | | | | |
+ 
+**Other tools total: TBD**
+ 
 ### 3D Printing Costs
-
-> These estimates are from Bambu Studio.
-> Different printers may have slightly different filament costs or times.
->
-> Does not account for printing on the same plate
->
-> Support is enabled for all parts in this estimate to ensure maximum stability
-> See [Details for 3D Printing](#details-for-3d-printing) to understand what parts require supports
-
-
+ 
+> The case, blades and guard are not finalized yet, so these are empty for now.
+ 
 | **Part** | **Filament Usage** | **Printing Time (Normal speed)** | **Est. Cost ($18/kg)** | **Purpose/Notes** |
 |---|:---:|:---:|:---:|---|
-| Case Bottom | 85.84g | 2h 28m | $1.55 | The walls of the model are thick enough to not require additional infill (Support enabled, not required) |
-| Case Top | 35.71g | 1h 14m | $0.64 | 30% infill with four wall loops to increase strength and durability |
-| PCB Holder | 19.29g | 0h 36m | $0.35 | Support is enabled, but is not required |
-| Battery Case Bottom | 19.33g | 0h 43m | $0.35 | Support enabled, but is not required |
-| Battery Case Top 1 | 15.67g | 0h 44m | $0.28 | 30% infill, four wall loops, support enabled (and required) |
-| Battery Case Top 2 | 11.84g | 0h 33m | $0.21 | 30% infill, four wall loops, support enabled (and required) |
-
-**3D Printing Costs Total: $3.38**
-
-**Final Estimated Total: $82.66**
-
-*Prices are estimates and may change. Most shipping prices and taxes have not been included. Most discounts have also not been considered.*
-
-
+| Base | | | | |
+| Base Lid | | | | |
+| Stem and Motor Mount | | | | |
+| Fan Blades | | | | |
+| Fan Guard | | | | |
+ 
+**3D Printing Costs Total: TBD**
+ 
+**Final Estimated Total: TBD**
+ 
+*Prices are estimates and may change. Shipping and taxes have not been included. Most discounts have also not been considered.*
+ 
+ 
 </details>
-
+ 
 ---
-
+ 
 <details open><summary><h2 id="about-parts-selected"> About Parts Selected </h2></summary>
-
-### Batteries
-I'm using an Amazon link, since even though the batteries may seem cheaper in other places, after factoring in shipping, it ends up being much more.
-
+ 
+### Microcontroller
+I went with the ESP32-C3 module since it has native USB, so I can upload code straight over the USB-C port. It also has Wi-Fi and Bluetooth for possible features later.
+ 
+### Battery
+A 2000mAh LiPo with built in protection. The goal is at least 20 minutes of runtime on medium speed. I still need to test how long it actually lasts.
+ 
+### Motor
+I'm printing my own blades, so I'm using a bare DC motor instead of buying a ready made fan.
+ 
+### Motor Driver
+The PCB only sends out a PWM signal, so a small MOSFET driver board does the job of actually powering the motor.
+ 
 ### Soldering Iron
-I've put the Pinecil in the BOM, but most soldering irons will work as long as you can use heat-set inserts with them.
-I've selected the Pinecil since it's quite reliable.
-
-### Soldering Iron Tips
-These tips were selected because they are the ones meant for the Pinecil. Use the correct tips for other soldering irons.
-
+I've put the Pinecil in the BOM, but most soldering irons will work.
+ 
 ### PCB
-The PCB is being ordered from PCBway due to it being cheaper.
-
+The PCB is being ordered from JLCPCB, which also solders most of the surface mount parts. Some of them have pads underneath and are very hard to solder with just an iron.
+ 
 ### Screws
-The screws are being bought individually to get the cheapest options. The M3 screws will fit inside the heat-set inserts to hold it together. 5 screws are being bought just to be safe.
-
+Not finalized yet.
+ 
 ### Heat-Set Inserts
-The heat-set inserts are also being bought individually to keep it cheap. Only four heat-set inserts will be necessary for the case, so only the price of four is in the BOM.
-
+Not finalized yet.
+ 
 </details>
-
+ 
 ---
-
+ 
 <details open>
 <summary><h2 id="schematic-details"> Schematic Details </h2></summary>
-
+ 
 Refer to the [Schematic Screenshots](#schematic) to see the images of the schematic.
-
-### Buttons
-
-How the buttons connect to the microcontroller
-
-**SW1 (Power)** - *BTN_POWER* ➜ PA4(Pin 2)
-
-**SW2 (Speed Down)** - *BTN_DOWN* ➜ PA5(Pin 3)
-
-**SW3 (Speed Up)** - *BTN_UP* ➜ PA6(Pin 4)
-
-**SW4 (Preset 1)** - *BTN_PRESET1* ➜ PA7(Pin 5)
-
-**SW5 (Preset 2)** - *BTN_PRESET2* ➜ PB5(Pin 6)
-
-**SW6 (Preset 3)** - *BTN_PRESET3* ➜ PB4(Pin 7)
-
-**SW7 (Preset 4)** - *BTN_PRESET4* ➜ PB1(Pin 10)
-
+ 
+### Power
+ 
+USB-C ➜ ESD protection ➜ BQ24074 charger ➜ VSYS ➜ 3.3V (logic) and 5V (motor and LEDs)
+ 
+The LiPo battery connects to the charger. It charges at about 0.5A, and the USB input is limited to about 0.9A.
+ 
+### Microcontroller Pins
+ 
+**Rotary Encoder A** - *ENC_A* ➜ IO3
+ 
+**Rotary Encoder B** - *ENC_B* ➜ IO4
+ 
+**Rotary Encoder Switch** - *ENC_SW* ➜ IO20
+ 
+**IR Receiver** - *IR_OUT* ➜ IO5
+ 
+**Motor PWM (through Q1)** - *FAN_PWM_G* ➜ IO6
+ 
+**Fan Speed Signal (not used with this motor)** - *FAN_TACH* ➜ IO7
+ 
+**Charging Status** - *CHG* ➜ IO10
+ 
+**LED Data** - *LED_DATA* ➜ IO1
+ 
+**Battery Voltage** - *VBAT_SENSE* ➜ IO0
+ 
+**BOOT Button** - *BOOT* ➜ IO9
+ 
+**Spare** - *GPIO21_SPARE* ➜ IO21
+ 
+### Connectors
+ 
+| Connector | Pin 1 | Pin 2 | Pin 3 | Pin 4 |
+|---|---|---|---|---|
+| J2 (IR Receiver) | VS | GND | OUT | |
+| J3 (Motor Driver) | GND | 5V | Unused | PWM |
+| J4 (Battery) | + | GND | | |
+| J5 (LED Expansion) | GND | Data | 5V | |
+| J6 (Spare) | GND | IO21 | | |
+| EncoderHeader1 | GND | A | B | Switch |
+| MainSwitch1 | VSYS | Enable (switch middle leg) | GND | |
+ 
 </details>
-
+ 
 ---
-
+ 
 <details open>
 <summary><h2 id="downloading-instructions">Downloading Instructions</h2></summary>
-
+ 
 You can either use the quick links or navigate to the file in the repository.
-
+ 
 ### CAD
-You can find both folders in the _CAD_ folder.
-
-The single-file version has all the parts in one .step file, including the PCB and the Battery Holder component. In your slicer, you can seperate them into objects and print the files you need to print (everything except for the PCB and the battery holder component). 
-
-The multiple-file version has the parts in different .step files. The composite parts, like the PCB and the Battery Holder component are in a separate folder. They are not necessary for 3d printing. 
-
-If you want the caps for the buttons and switches, then also download the 'SwitchAndButtonCaps.step'.
-
+The CAD files will be in the _CAD_ folder once the case is finished.
+ 
 ### Firmware
-
-You can find the firmware in the _Firmware_ folder.
-
-The firmware contains the base code.
-
+ 
+You can find the firmware in the _Firmware_ folder. It is still being worked on.
+ 
 ### PCB
 You can find all the PCB files in the _PCB_ folder. This includes the source files, along with a *Gerbers* folder containing the Gerber files.
-
+ 
 </details>
-
+ 
 ---
-
+ 
 <details open>
 <summary><h2 id="details-for-3d-printing">Details for 3D Printing</h2></summary>
-
-The only 2 parts that need supports are the two parts of the lid of the battery case.
-You can still enable supports for other parts if you wish, but they should not be required since most modern printers can handle bridging of those distances.
-
-**(KEYCAPS ARE TEMPORARY MODELS. THEY ARE QUITE WEAK.)**
-
-Parts can be printed in PLA.
-
+ 
+This section will be filled in once the case is done.
+ 
+**Important:** The blades spin very fast. Print them in a tough material like PETG, check them for cracks, and always use a guard.
+ 
 ### Recommended Printing Settings
-
-> These are recommended printing settings. You can change them to what you think will work best.
-
-(This is for Bambu Studio. Most slicers should be similar)
-
-**Infill %:** 15%
-
-**Infill Type:** Gyroid
-
-Most of the other settings are at their default. Just make sure to enable support for the parts that need it.
-
+ 
+> These will be added after test prints.
+ 
+**Infill %:**
+ 
+**Infill Type:**
+ 
 ### Orientation
-
-Look at the screenshots below to understand how to correctly orient all the parts on your build plate while it is printing to avoid problems.
-
-
-**Case_Top**
-
-<img width="998" height="709" alt="Screenshot 2026-11-19 at 8 34 02 PM" src="https://github.com/user-attachments/assets/04c497da-3eb0-43b4-b2dc-2d7ee2d705a5" />
-
----
-
-**Case_Bottom**
-
-<img width="1011" height="729" alt="Screenshot 2026-11-19 at 8 34 23 PM" src="https://github.com/user-attachments/assets/b9a6d581-5dfd-49e4-a415-4bff6106d20d" />
-
----
-
-**Battery_Case_Lid01**
-
-<img width="381" height="453" alt="Screenshot 2026-11-19 at 8 35 00 PM" src="https://github.com/user-attachments/assets/495d8452-3dcd-472f-8db8-01127683f82f" />
-
----
-
-**Battery_Case_Lid02**
-
-<img width="381" height="453" alt="Screenshot 2026-11-19 at 8 35 19 PM" src="https://github.com/user-attachments/assets/c2b89aef-44b3-4c99-9bcd-40e863cccd34" />
-
----
-
-**Battery_Case_Bottom**
-
-<img width="487" height="470" alt="Screenshot 2026-11-19 at 8 35 33 PM" src="https://github.com/user-attachments/assets/82d6993c-f43f-45ce-a5bc-ed08bafd7669" />
-
----
-
-**PCB_Holder**
-
-<img width="604" height="511" alt="Screenshot 2026-11-20 at 8 35 30 PM" src="https://github.com/user-attachments/assets/928b0467-08da-406c-a358-7f8828bfb7ba" />
-
+ 
+[Print orientation screenshots will go here later]
+ 
 </details>
-
+ 
 ---
-
+ 
 <details open>
 <summary><h2 id="additional-info">Additional Information</h2></summary>
-
-Powered by two AAA batteries. The battery holder has to be ordered, while there is a 3d printed battery case that holds the battery compartment in place. There is also a PCB holder, which holds the PCB in place. Both the battery case and the PCB holder snap into the main bottom part of the case. 
-
-The battery case has a lid, which is divided into 2 parts. The two parts snap together, and the whole lid also snaps to the battery case.
-
-The top part of the case uses screws to stay on the bottom part of the case. Heat-set inserts are installed to allow screws to be used.
-
+ 
+The fan is powered by a single cell LiPo battery and charges over USB-C. The PCB sits flat under the top of the base with the components facing down, and the LEDs shine up through holes in the board.
+ 
 <details>
 <summary><strong>Dimensions</strong></summary>
-
-- The whole case is approximately (to the nearest mm): 132mm x 114mm x 31mm
-- The PCB is 81mm x 57mm
-
+ 
+These are the planned sizes, and they might change.
+ 
+- The base is about 4in x 4in, and 2in tall
+- The total height is about 7 to 9in
+- The PCB is 90mm x 70mm, with M3 mounting holes spaced 78.75mm x 58.75mm apart
+ 
 </details>
-
+ 
 <details>
 <summary><strong>Details about the case</strong></summary>
-
-There are four magnets in the back of the case. These magnets will be used to attach the remote to the desk fan for easy access.
-
-The case has five rectangular slots in the bottom. This will be used as an alternate way from the magnets, to keep the ir remote more secure.
-
+ 
+The case isn't finalized yet. Some things it needs to do:
+ 
+- Have windows above the two rows of LEDs
+- Let the IR receiver see out of the front
+- Leave room for the ESP32 antenna, which hangs about 5mm past the edge of the PCB
+- Give easy access to the USB-C port
+- Keep the base weighted so the fan doesn't tip over
+- Give the remote a place to stick on, using its magnets
+ 
 </details>
-
+ 
 <details>
 <summary><strong>How the IR Remote works</strong></summary>
-
-Each button will have a custom address that the ir receiver will pick up on.
-
-*Ex: 0xABCD will be transmitted, the ir receiver will constantly be checking to see if a signal contains the address 0xABCD, and if it is, then it does something.*
-
-There is a power switch on the fan itself. This is basically the real power switch, and switching it off also switches off the ir receiver. The IR remote power button however, only switches off the fan motor, not the actual device itself.
-
+ 
+The remote has 7 buttons: power, speed down, speed up and four presets. Each one sends its own code, and the fan checks incoming signals for those codes.
+ 
+There is a power switch on the fan itself. This is the real power switch, and switching it off also switches off the IR receiver. The power button on the remote only turns the motor off.
+ 
 </details>
-
+ 
 <details>
-<summary><strong>ATtiny1616-S (Micro controller)</strong></summary>
-
-This is the microcontroller used in the IR Remote.
-
-- The ATtiny1616-S or ATtiny1616-SN, uses a SOIC package. It has 20 pins, and it's pretty easy to solder by hand.
-  - However, since it uses a SOIC package, it uses a lot more space in the PCB.
-  - Though it uses more space, I felt like it was more important to have something that I could solder without causing problems.
-- It has Hardware IR Modulation, which is basically perfect for IR remotes.
-  - This eliminates the need for the CPU to constantly toggle pins through the software to blink the IR LED.
-- This microcontroller uses a very low amount of power, so the batteries will be able to last for a long time.
-
+<summary><strong>ESP32-C3-WROOM-02 (Microcontroller)</strong></summary>
+ 
+This is the microcontroller used in the fan.
+ 
+- It comes as a module with the antenna built in, so I didn't have to design any radio circuitry
+- It can be programmed directly over USB
+- It has Wi-Fi and Bluetooth
+ 
 </details>
-
+ 
 <details>
 <summary><strong>PCB</strong></summary>
-
-- The PCB was created in Kicad.
-- It is exactly 81mm x 57mm.
-- Instead of wiring components directly to GND, a GND plane fills the PCB.
-- It is a two layer PCB
-- Most components will be soldered to the PCB, while others will have wires connecting them.
-
+ 
+- The PCB was created in KiCad.
+- It is 90mm x 70mm.
+- It is a two layer PCB.
+- A GND plane fills the board.
+- Most surface mount parts are assembled by JLCPCB, while the LEDs, button and connectors are soldered by hand.
+- It has five test points: VSYS, battery, 3.3V, 5V and GND.
+ 
 </details>
 </details>
-
+ 
 ---
-
+ 
 ---
-
+ 
 <details open>
 <summary><h2 id="assembly">Assembly</h2></summary>
-
-Once all the components have arrived and the 3D-printed parts are ready, you can start to assemble the remote. Make sure you have all the necessary components ready before starting.
-
+ 
+Once all the parts have arrived and the 3D printed pieces are ready, you can start putting the fan together. Make sure you have everything before starting.
+ 
 ### 1. Prepare the PCB
-
+ 
 1. Make sure you have all the components listed in the [BOM](#bom).
-2. Solder all the components onto the PCB, following the schematic and PCB screenshots.
-3. Pay attention to the orientation of polarized components, especially the capacitors, IR LED, and transistor.
-4. Solder all seven tactile buttons onto their designated footprints.
-5. Solder the UPDI programming header onto the PCB.
-6. Connect the battery holder, IR LED, and power switch to their respective connectors using wires.
-7. Double-check all solder joints and make sure there are no accidental solder bridges.
-
-**Important:** Do not install the batteries yet. The firmware should be uploaded and tested before closing the case.
-
+2. Solder the 16 LEDs. The notched leg is ground. Touch each leg only briefly, since they overheat easily.
+3. Solder the BOOT button, battery connector and pin headers.
+4. Double-check all solder joints and make sure there are no accidental solder bridges.
+5. With no battery connected, plug in USB and switch the fan on.
+6. Check the test points with a multimeter, using TP5 as ground. TP1 should be about 4.4V, TP3 about 3.3V and TP4 about 5V.
+ 
+**Important:** Do not connect the battery yet. Check the battery plug's polarity with a multimeter first. Positive must go to pin 1 of J4.
+ 
 ### 2. Install the PCB
-
-1. Take the PCB holder and place the assembled PCB into it.
-2. Make sure the PCB snaps securely into the holder.
-3. Bend the IR LED carefully so that it lines up with the opening in the case.
-4. Snap the PCB holder into the bottom portion of the main case.
-5. Make sure the buttons line up with their corresponding openings.
-
-### 3. Install the Battery Compartment
-
-1. Place the two AAA batteries into the battery holder, observing the correct polarity.
-2. Place the battery holder into the 3D-printed battery case.
-3. Snap the battery case into the bottom portion of the main case.
-4. Snap the two battery-case lid pieces together.
-5. Attach the completed lid to the battery case.
-
+ 
+1. Wire up the switch, encoder, IR receiver and motor driver using the [connector table](#schematic-details).
+2. Mount the PCB under the top of the base, with the components facing down.
+3. Make sure the LEDs line up with their windows.
+4. Make sure the USB-C port and IR receiver line up with their openings.
+ 
+### 3. Install the Motor, Blades and Battery
+ 
+1. Mount the motor on the stem and run its two wires down to the motor driver.
+2. Fit the blades tightly onto the motor shaft and attach the guard.
+3. Place the battery in the base, making sure nothing presses into it.
+4. Connect the battery to J4.
+ 
 ### 4. Install the Heat-Set Inserts
-
-1. Align the top and bottom portions of the main case.
-2. Check that the alignment slots fit together correctly.
-3. Use a soldering iron with the correct insert-installation tip to install the four M3 heat-set inserts into their designated locations.
-4. Allow the inserts to cool before installing the screws.
-
-Be careful not to overheat or deform the plastic.
-
+ 
+This step will be added once the case is finalized.
+ 
 ### 5. Close the Case
-
-1. Place the top portion of the case onto the bottom portion.
-2. Make sure everything fits correctly and no wires are being pinched.
-3. Use the M3 screws to secure the case.
-4. Check that all seven buttons and the power switch move freely.
-
-Once everything is assembled, you can install the batteries and test the remote!
-
+ 
+1. Put the bottom of the base on.
+2. Make sure no wires are pinched and no metal is near the antenna.
+3. Check that the knob and power switch move freely.
+ 
 </details>
-
+ 
 ---
-
+ 
 <details open>
 <summary><h2 id="flashing-the-firmware">Flashing the Firmware</h2></summary>
-
-The remote uses an ATtiny1616 microcontroller, which is programmed using UPDI.
-
+ 
+The fan uses an ESP32-C3, which is programmed directly over USB-C.
+ 
 ### Required Tools
-
-- Adafruit UPDI Friend (Product 5879)
+ 
 - USB-C data cable
 - Computer
 - Arduino IDE
 - Firmware from the `Firmware` folder
-
+ 
 ### 1. Install the Arduino IDE
-
+ 
 1. Download the [Arduino IDE](https://www.arduino.cc/en/software).
 2. Open the Arduino IDE.
 3. Navigate to **File → Preferences**.
 4. Find the **Additional Boards Manager URLs** field.
 5. Add the following URL:
-
-`http://drazzy.com/package_drazzy.com_index.json`
-
+ 
+`https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+ 
 6. Click OK.
-
-### 2. Install megaTinyCore
-
+ 
+### 2. Install ESP32 Board Support
+ 
 1. Navigate to **Tools → Board → Boards Manager**.
-2. Search for `megaTinyCore`.
-3. Find the megaTinyCore package by Spence Konde.
+2. Search for `esp32`.
+3. Find the package by Espressif Systems.
 4. Click Install.
 5. Wait for it to install, since it might take some time.
-
-### 3. Connect the UPDI Programmer
-
-1. Make sure the remote is switched off and the batteries are removed.
-2. Find the three-pin UPDI programming header on the PCB.
-3. Connect the Adafruit UPDI Friend to the programming header.
-4. Make sure the connections match:
-
-| UPDI Friend | PCB |
-|---|---|
-| UPDI | UPDI |
-| GND | GND |
-| PWR | VCC |
-
-5. Connect the UPDI Friend to your computer using a USB-C cable.
-
+ 
+### 3. Connect the Fan over USB
+ 
+1. Connect the fan to your computer with a USB-C data cable.
+2. Switch the fan on. The microcontroller has no power while the switch is off.
+ 
 ### 4. Configure the Arduino IDE
-
+ 
 1. Open the firmware from the `Firmware` folder.
 2. Navigate to **Tools → Board**.
-3. Select the megaTinyCore ATtiny1616-compatible board.
-4. Select **ATtiny1616** as the chip.
-5. Under **Tools → Programmer**, select **Serial UPDI**.
-6. Select the COM port corresponding to your UPDI Friend under **Tools → Port**.
-
-For the remaining board settings, use the settings expected by the firmware. Do not change clock, pin configuration, or other fuse settings without checking the firmware requirements.
-
+3. Select **ESP32C3 Dev Module**.
+4. Set **USB CDC On Boot** to **Enabled**.
+5. Select the fan's port under **Tools → Port**.
+ 
 ### 5. Upload the Firmware
-
-1. Make sure the UPDI Friend is connected properly.
-2. Click the **Verify** button (checkmark) to compile the firmware.
-3. If compilation succeeds, click **Upload**.
-4. Wait for the upload process to finish.
-5. The Arduino IDE should report that the upload completed successfully.
-
-### 6. Test the Remote
-
-1. Disconnect the UPDI Friend from the PCB.
-2. Install the two AAA batteries
-3. Turn on the remote using its power switch.
-4. Test each of the seven buttons.
-
+ 
+1. Click the **Verify** button (checkmark) to compile the firmware.
+2. If compilation succeeds, click **Upload**.
+3. Wait for the upload process to finish.
+ 
+If the upload fails, switch the fan off, hold the BOOT button, switch it back on, let go of the button, and try again.
+ 
+### 6. Test the Fan
+ 
+1. Turn the knob and check that the speed changes.
+2. Press the knob and check that the motor turns on and off.
+3. Check that both LED rows work.
+4. Test each button on the IR remote.
+ 
 If everything works correctly, then that's great!
-
+ 
 </details>
-
+ 
 ---
-
+ 
 <details open>
 <summary><h2 id="credits">Credits</h2></summary>
-The case was modeled completely in Onshape. 
-
-The schematic and PCB were designed in Kicad.
-
+The case is being modeled in Onshape.
+ 
+The schematic and PCB were designed in KiCad.
+ 
 Links to all components can be found in the [BOM](#bom)
 </details>
+ 
